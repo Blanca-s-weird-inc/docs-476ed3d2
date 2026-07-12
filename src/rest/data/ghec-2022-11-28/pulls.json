@@ -33,12 +33,12 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "open",
             "enum": [
               "open",
               "closed",
               "all"
-            ],
-            "default": "open"
+            ]
           }
         },
         {
@@ -66,13 +66,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "created",
             "enum": [
               "created",
               "updated",
               "popularity",
               "long-running"
-            ],
-            "default": "created"
+            ]
           }
         },
         {
@@ -1553,6 +1553,15 @@
                           "enum": [
                             "enterprise",
                             "organization"
+                          ]
+                        },
+                        "access_source": {
+                          "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                          "type": "string",
+                          "enum": [
+                            "direct",
+                            "organization",
+                            "enterprise"
                           ]
                         },
                         "organization_id": {
@@ -15955,8 +15964,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "format": "date-time"
+            "type": "string"
           }
         },
         {
@@ -16491,8 +16499,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -17009,8 +17016,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -17533,8 +17539,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -17621,11 +17626,11 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "created",
             "enum": [
               "created",
               "updated"
-            ],
-            "default": "created"
+            ]
           }
         },
         {
@@ -17647,8 +17652,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "format": "date-time"
+            "type": "string"
           }
         },
         {
@@ -18790,8 +18794,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -19584,6 +19587,15 @@
                         "enum": [
                           "enterprise",
                           "organization"
+                        ]
+                      },
+                      "access_source": {
+                        "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                        "type": "string",
+                        "enum": [
+                          "direct",
+                          "organization",
+                          "enterprise"
                         ]
                       },
                       "organization_id": {
@@ -21276,6 +21288,15 @@
                         "enum": [
                           "enterprise",
                           "organization"
+                        ]
+                      },
+                      "access_source": {
+                        "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                        "type": "string",
+                        "enum": [
+                          "direct",
+                          "organization",
+                          "enterprise"
                         ]
                       },
                       "organization_id": {
@@ -24879,6 +24900,15 @@
                         "enum": [
                           "enterprise",
                           "organization"
+                        ]
+                      },
+                      "access_source": {
+                        "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                        "type": "string",
+                        "enum": [
+                          "direct",
+                          "organization",
+                          "enterprise"
                         ]
                       },
                       "organization_id": {

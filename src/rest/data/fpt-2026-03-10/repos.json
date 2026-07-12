@@ -24,6 +24,7 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "all",
             "enum": [
               "all",
               "public",
@@ -31,8 +32,7 @@
               "forks",
               "sources",
               "member"
-            ],
-            "default": "all"
+            ]
           }
         },
         {
@@ -42,13 +42,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "created",
             "enum": [
               "created",
               "updated",
               "pushed",
               "full_name"
-            ],
-            "default": "created"
+            ]
           }
         },
         {
@@ -8361,6 +8361,21 @@
         },
         {
           "type": "boolean",
+          "name": "has_pull_requests",
+          "description": "<p>Either <code>true</code> to allow pull requests for this repository or <code>false</code> to prevent pull requests.</p>",
+          "default": true
+        },
+        {
+          "type": "string",
+          "name": "pull_request_creation_policy",
+          "description": "<p>The policy that controls who can create pull requests for this repository: <code>all</code> or <code>collaborators_only</code>.</p>",
+          "enum": [
+            "all",
+            "collaborators_only"
+          ]
+        },
+        {
+          "type": "boolean",
           "name": "is_template",
           "description": "<p>Either <code>true</code> to make this repo available as a template repository or <code>false</code> to prevent it.</p>",
           "default": false
@@ -12071,11 +12086,11 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "desc",
             "enum": [
               "asc",
               "desc"
-            ],
-            "default": "desc"
+            ]
           }
         },
         {
@@ -13088,6 +13103,100 @@
     {
       "serverUrl": "https://api.github.com",
       "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/hash-algorithm",
+      "title": "Get the hash algorithm for a repository",
+      "category": "repos",
+      "subcategory": "repos",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Returns the hash algorithm used to store repository objects.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Response</p>",
+            "example": {
+              "hash_algorithm": "sha1"
+            },
+            "schema": {
+              "title": "Repository hash algorithm",
+              "description": "Repository hash algorithm",
+              "type": "object",
+              "properties": {
+                "hash_algorithm": {
+                  "type": "string",
+                  "description": "The Git hash algorithm used by this repository.",
+                  "enum": [
+                    "sha1",
+                    "sha256"
+                  ]
+                }
+              },
+              "required": [
+                "hash_algorithm"
+              ]
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>OK</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Metadata\" repository permissions": "read"
+          }
+        ],
+        "allowsPublicRead": true
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/immutable-releases",
       "title": "Check if immutable releases are enabled for a repository",
       "category": "repos",
@@ -13907,6 +14016,15 @@
                     "enum": [
                       "enterprise",
                       "organization"
+                    ]
+                  },
+                  "access_source": {
+                    "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                    "type": "string",
+                    "enum": [
+                      "direct",
+                      "organization",
+                      "enterprise"
                     ]
                   },
                   "organization_id": {
@@ -15296,8 +15414,7 @@
           {
             "\"Administration\" repository permissions": "write"
           }
-        ],
-        "disabledForPatV2": true
+        ]
       }
     },
     {
@@ -19878,12 +19995,12 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "all",
             "enum": [
               "all",
               "public",
               "private"
-            ],
-            "default": "all"
+            ]
           }
         },
         {
@@ -19903,14 +20020,14 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "all",
             "enum": [
               "all",
               "owner",
               "public",
               "private",
               "member"
-            ],
-            "default": "all"
+            ]
           }
         },
         {
@@ -19920,13 +20037,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "full_name",
             "enum": [
               "created",
               "updated",
               "pushed",
               "full_name"
-            ],
-            "default": "full_name"
+            ]
           }
         },
         {
@@ -19966,8 +20083,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "format": "date-time"
+            "type": "string"
           }
         },
         {
@@ -19976,8 +20092,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "format": "date-time"
+            "type": "string"
           }
         }
       ],
@@ -24497,12 +24612,12 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "owner",
             "enum": [
               "all",
               "owner",
               "member"
-            ],
-            "default": "owner"
+            ]
           }
         },
         {
@@ -24512,13 +24627,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "full_name",
             "enum": [
               "created",
               "updated",
               "pushed",
               "full_name"
-            ],
-            "default": "full_name"
+            ]
           }
         },
         {
@@ -30420,13 +30535,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "newest",
             "enum": [
               "newest",
               "oldest",
               "stargazers",
               "watchers"
-            ],
-            "default": "newest"
+            ]
           }
         },
         {
@@ -34847,6 +34962,165 @@
       }
     }
   ],
+  "issue-types": [
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/issue-types",
+      "title": "List issue types for a repository",
+      "category": "repos",
+      "subcategory": "issue-types",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Lists issue types available for a repository (inherited from its organization owner, with any per-repository overrides applied).\nOAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint.\nFine-grained access tokens require the \"Metadata\" repository permission (read).</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Response</p>",
+            "example": [
+              {
+                "id": 410,
+                "node_id": "IT_kwDNAd3NAZo",
+                "name": "Task",
+                "description": "A specific piece of work",
+                "created_at": "2024-12-11T14:39:09Z",
+                "updated_at": "2024-12-11T14:39:09Z"
+              },
+              {
+                "id": 411,
+                "node_id": "IT_kwDNAd3NAZs",
+                "name": "Bug",
+                "description": "An unexpected problem or behavior",
+                "created_at": "2024-12-11T14:39:09Z",
+                "updated_at": "2024-12-11T14:39:09Z"
+              }
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "title": "Issue Type",
+                "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The unique identifier of the issue type."
+                  },
+                  "node_id": {
+                    "type": "string",
+                    "description": "The node identifier of the issue type."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The name of the issue type."
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The description of the issue type."
+                  },
+                  "color": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The color of the issue type.",
+                    "enum": [
+                      "gray",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "orange",
+                      "red",
+                      "pink",
+                      "purple",
+                      null
+                    ]
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "description": "The time the issue type created.",
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "description": "The time the issue type last updated.",
+                    "format": "date-time"
+                  },
+                  "is_enabled": {
+                    "type": "boolean",
+                    "description": "The enabled state of the issue type."
+                  }
+                },
+                "required": [
+                  "id",
+                  "node_id",
+                  "name",
+                  "description"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>OK</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Metadata\" repository permissions": "read"
+          }
+        ],
+        "allowsPublicRead": true
+      }
+    }
+  ],
   "rule-suites": [
     {
       "serverUrl": "https://api.github.com",
@@ -34889,13 +35163,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "day",
             "enum": [
               "hour",
               "day",
               "week",
               "month"
-            ],
-            "default": "day"
+            ]
           }
         },
         {
@@ -34912,13 +35186,28 @@
           "in": "query",
           "schema": {
             "type": "string",
+            "default": "all",
             "enum": [
               "pass",
               "fail",
               "bypass",
               "all"
-            ],
-            "default": "all"
+            ]
+          }
+        },
+        {
+          "name": "evaluate_status",
+          "description": "<p>The evaluate status to filter on. When specified, only rule suites resulting from rulesets with the specified evaluate status will be returned.</p>\n<ul>\n<li><code>all</code> - all rule suites will be returned.</li>\n<li><code>active</code> - only rule suites resulting from rulesets in active (non-evaluate) mode will be returned.</li>\n<li><code>evaluate</code> - only rule suites resulting from rulesets in evaluate mode will be returned.</li>\n</ul>",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "all",
+            "enum": [
+              "all",
+              "active",
+              "evaluate"
+            ]
           }
         },
         {
@@ -35852,6 +36141,49 @@
                                 "type": "boolean",
                                 "description": "New, reviewable commits pushed will dismiss previous pull request review approvals."
                               },
+                              "dismissal_restriction": {
+                                "title": "DismissalRestriction",
+                                "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                "type": "object",
+                                "properties": {
+                                  "allowed_actors": {
+                                    "type": "array",
+                                    "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                    "items": {
+                                      "title": "Actor",
+                                      "description": "An actor allowed to dismiss pull request reviews",
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "description": "ID of the actor that can dismiss reviews."
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "The type of the actor",
+                                          "enum": [
+                                            "User",
+                                            "Team",
+                                            "IntegrationInstallation",
+                                            "RepositoryRole"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "type"
+                                      ]
+                                    }
+                                  },
+                                  "enabled": {
+                                    "type": "boolean",
+                                    "description": "Whether to restrict review dismissal to specific actors."
+                                  }
+                                },
+                                "required": [
+                                  "enabled"
+                                ]
+                              },
                               "require_code_owner_review": {
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
@@ -36676,6 +37008,48 @@
                   {
                     "allOf": [
                       {
+                        "title": "license_compliance_scanning",
+                        "description": "Enforce any added or changed dependencies to comply with the organization's license policy.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "license_compliance_scanning"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "repository ruleset data for rule",
+                        "description": "User-defined metadata to store domain-specific information limited to 8 keys with scalar values.",
+                        "properties": {
+                          "ruleset_source_type": {
+                            "type": "string",
+                            "description": "The type of source for the ruleset that includes this rule.",
+                            "enum": [
+                              "Repository",
+                              "Organization"
+                            ]
+                          },
+                          "ruleset_source": {
+                            "type": "string",
+                            "description": "The name of the source of the ruleset that includes this rule."
+                          },
+                          "ruleset_id": {
+                            "type": "integer",
+                            "description": "The ID of the ruleset that includes this rule."
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "allOf": [
+                      {
                         "title": "file_path_restriction",
                         "description": "Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.",
                         "type": "object",
@@ -36984,10 +37358,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "examples": [
-              "branch,tag,push"
-            ]
+            "type": "string"
           }
         }
       ],
@@ -37698,6 +38069,49 @@
                                   "type": "boolean",
                                   "description": "New, reviewable commits pushed will dismiss previous pull request review approvals."
                                 },
+                                "dismissal_restriction": {
+                                  "title": "DismissalRestriction",
+                                  "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                  "type": "object",
+                                  "properties": {
+                                    "allowed_actors": {
+                                      "type": "array",
+                                      "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                      "items": {
+                                        "title": "Actor",
+                                        "description": "An actor allowed to dismiss pull request reviews",
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "integer",
+                                            "description": "ID of the actor that can dismiss reviews."
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "description": "The type of the actor",
+                                            "enum": [
+                                              "User",
+                                              "Team",
+                                              "IntegrationInstallation",
+                                              "RepositoryRole"
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "type"
+                                        ]
+                                      }
+                                    },
+                                    "enabled": {
+                                      "type": "boolean",
+                                      "description": "Whether to restrict review dismissal to specific actors."
+                                    }
+                                  },
+                                  "required": [
+                                    "enabled"
+                                  ]
+                                },
                                 "require_code_owner_review": {
                                   "type": "boolean",
                                   "description": "Require an approving review in pull requests that modify files that have a designated code owner."
@@ -38236,6 +38650,22 @@
                           }
                         },
                         {
+                          "title": "license_compliance_scanning",
+                          "description": "Enforce any added or changed dependencies to comply with the organization's license policy.",
+                          "type": "object",
+                          "required": [
+                            "type"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "license_compliance_scanning"
+                              ]
+                            }
+                          }
+                        },
+                        {
                           "title": "file_path_restriction",
                           "description": "Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.",
                           "type": "object",
@@ -38748,6 +39178,44 @@
                       "name": "dismiss_stale_reviews_on_push",
                       "description": "<p>New, reviewable commits pushed will dismiss previous pull request review approvals.</p>",
                       "isRequired": true
+                    },
+                    {
+                      "type": "object",
+                      "name": "dismissal_restriction",
+                      "description": "<p>Specify people, teams, or apps allowed to dismiss pull request reviews.</p>",
+                      "childParamsGroups": [
+                        {
+                          "type": "array of objects",
+                          "name": "allowed_actors",
+                          "description": "<p>Specify people, teams, or apps allowed to dismiss pull request reviews.</p>",
+                          "childParamsGroups": [
+                            {
+                              "type": "integer",
+                              "name": "id",
+                              "description": "<p>ID of the actor that can dismiss reviews.</p>",
+                              "isRequired": true
+                            },
+                            {
+                              "type": "string",
+                              "name": "type",
+                              "description": "<p>The type of the actor</p>",
+                              "isRequired": true,
+                              "enum": [
+                                "User",
+                                "Team",
+                                "IntegrationInstallation",
+                                "RepositoryRole"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "boolean",
+                          "name": "enabled",
+                          "description": "<p>Whether to restrict review dismissal to specific actors.</p>",
+                          "isRequired": true
+                        }
+                      ]
                     },
                     {
                       "type": "boolean",
@@ -39292,6 +39760,22 @@
                       "name": "review_on_push",
                       "description": "<p>Copilot automatically reviews each new push to the pull request.</p>"
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "license_compliance_scanning",
+              "description": "<p>Enforce any added or changed dependencies to comply with the organization's license policy.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "license_compliance_scanning"
                   ]
                 }
               ]
@@ -40161,6 +40645,49 @@
                                 "type": "boolean",
                                 "description": "New, reviewable commits pushed will dismiss previous pull request review approvals."
                               },
+                              "dismissal_restriction": {
+                                "title": "DismissalRestriction",
+                                "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                "type": "object",
+                                "properties": {
+                                  "allowed_actors": {
+                                    "type": "array",
+                                    "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                    "items": {
+                                      "title": "Actor",
+                                      "description": "An actor allowed to dismiss pull request reviews",
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "description": "ID of the actor that can dismiss reviews."
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "The type of the actor",
+                                          "enum": [
+                                            "User",
+                                            "Team",
+                                            "IntegrationInstallation",
+                                            "RepositoryRole"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "type"
+                                      ]
+                                    }
+                                  },
+                                  "enabled": {
+                                    "type": "boolean",
+                                    "description": "Whether to restrict review dismissal to specific actors."
+                                  }
+                                },
+                                "required": [
+                                  "enabled"
+                                ]
+                              },
                               "require_code_owner_review": {
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
@@ -40695,6 +41222,22 @@
                                 "description": "Copilot automatically reviews each new push to the pull request."
                               }
                             }
+                          }
+                        }
+                      },
+                      {
+                        "title": "license_compliance_scanning",
+                        "description": "Enforce any added or changed dependencies to comply with the organization's license policy.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "license_compliance_scanning"
+                            ]
                           }
                         }
                       },
@@ -41626,6 +42169,49 @@
                                 "type": "boolean",
                                 "description": "New, reviewable commits pushed will dismiss previous pull request review approvals."
                               },
+                              "dismissal_restriction": {
+                                "title": "DismissalRestriction",
+                                "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                "type": "object",
+                                "properties": {
+                                  "allowed_actors": {
+                                    "type": "array",
+                                    "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                    "items": {
+                                      "title": "Actor",
+                                      "description": "An actor allowed to dismiss pull request reviews",
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "description": "ID of the actor that can dismiss reviews."
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "The type of the actor",
+                                          "enum": [
+                                            "User",
+                                            "Team",
+                                            "IntegrationInstallation",
+                                            "RepositoryRole"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "type"
+                                      ]
+                                    }
+                                  },
+                                  "enabled": {
+                                    "type": "boolean",
+                                    "description": "Whether to restrict review dismissal to specific actors."
+                                  }
+                                },
+                                "required": [
+                                  "enabled"
+                                ]
+                              },
                               "require_code_owner_review": {
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
@@ -42164,6 +42750,22 @@
                         }
                       },
                       {
+                        "title": "license_compliance_scanning",
+                        "description": "Enforce any added or changed dependencies to comply with the organization's license policy.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "license_compliance_scanning"
+                            ]
+                          }
+                        }
+                      },
+                      {
                         "title": "file_path_restriction",
                         "description": "Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.",
                         "type": "object",
@@ -42681,6 +43283,44 @@
                       "name": "dismiss_stale_reviews_on_push",
                       "description": "<p>New, reviewable commits pushed will dismiss previous pull request review approvals.</p>",
                       "isRequired": true
+                    },
+                    {
+                      "type": "object",
+                      "name": "dismissal_restriction",
+                      "description": "<p>Specify people, teams, or apps allowed to dismiss pull request reviews.</p>",
+                      "childParamsGroups": [
+                        {
+                          "type": "array of objects",
+                          "name": "allowed_actors",
+                          "description": "<p>Specify people, teams, or apps allowed to dismiss pull request reviews.</p>",
+                          "childParamsGroups": [
+                            {
+                              "type": "integer",
+                              "name": "id",
+                              "description": "<p>ID of the actor that can dismiss reviews.</p>",
+                              "isRequired": true
+                            },
+                            {
+                              "type": "string",
+                              "name": "type",
+                              "description": "<p>The type of the actor</p>",
+                              "isRequired": true,
+                              "enum": [
+                                "User",
+                                "Team",
+                                "IntegrationInstallation",
+                                "RepositoryRole"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "boolean",
+                          "name": "enabled",
+                          "description": "<p>Whether to restrict review dismissal to specific actors.</p>",
+                          "isRequired": true
+                        }
+                      ]
                     },
                     {
                       "type": "boolean",
@@ -43225,6 +43865,22 @@
                       "name": "review_on_push",
                       "description": "<p>Copilot automatically reviews each new push to the pull request.</p>"
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "license_compliance_scanning",
+              "description": "<p>Enforce any added or changed dependencies to comply with the organization's license policy.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "license_compliance_scanning"
                   ]
                 }
               ]
@@ -44095,6 +44751,49 @@
                                 "type": "boolean",
                                 "description": "New, reviewable commits pushed will dismiss previous pull request review approvals."
                               },
+                              "dismissal_restriction": {
+                                "title": "DismissalRestriction",
+                                "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                "type": "object",
+                                "properties": {
+                                  "allowed_actors": {
+                                    "type": "array",
+                                    "description": "Specify people, teams, or apps allowed to dismiss pull request reviews.",
+                                    "items": {
+                                      "title": "Actor",
+                                      "description": "An actor allowed to dismiss pull request reviews",
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "description": "ID of the actor that can dismiss reviews."
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "The type of the actor",
+                                          "enum": [
+                                            "User",
+                                            "Team",
+                                            "IntegrationInstallation",
+                                            "RepositoryRole"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "type"
+                                      ]
+                                    }
+                                  },
+                                  "enabled": {
+                                    "type": "boolean",
+                                    "description": "Whether to restrict review dismissal to specific actors."
+                                  }
+                                },
+                                "required": [
+                                  "enabled"
+                                ]
+                              },
                               "require_code_owner_review": {
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
@@ -44629,6 +45328,22 @@
                                 "description": "Copilot automatically reviews each new push to the pull request."
                               }
                             }
+                          }
+                        }
+                      },
+                      {
+                        "title": "license_compliance_scanning",
+                        "description": "Enforce any added or changed dependencies to comply with the organization's license policy.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "license_compliance_scanning"
+                            ]
                           }
                         }
                       },
